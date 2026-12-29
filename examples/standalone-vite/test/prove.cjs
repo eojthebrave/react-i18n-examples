@@ -1,4 +1,15 @@
-// Proof for this example. Build first, then run:
+// Proof for this example: a script that checks the claims the README makes.
+//
+// It is not part of the approach and an app does not need to copy it. It is
+// here so that every statement such as "the cookie beats the browser's
+// language" has a line that tests it. Read the check() names below as a
+// list of what the example promises.
+//
+// Everything is checked in a real browser, because in this example
+// everything happens in the browser: the server sends the same files to
+// every visitor.
+//
+// Build first, then run:
 //   npm run build && node test/prove.cjs
 // Starts serve.mjs on 127.0.0.1 (PORT, default 5422) and stops it at the end.
 // Playwright is not a dependency of the example. Point PLAYWRIGHT_MODULE at an

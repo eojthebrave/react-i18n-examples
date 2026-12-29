@@ -34,6 +34,9 @@ Two words used throughout:
 - **i18next-cli** is a command-line tool, used only during development. It
   reads the code, writes the string files, and checks them.
 
+Paths in the code comments are written from this folder, the one that holds
+`package.json`.
+
 ## Run it
 
 ```sh
@@ -50,7 +53,7 @@ Then open these, and watch the address, the page text and the switcher:
 | `/?lang=es` | Spanish, because the address asks for it. The choice is saved |
 | `/` again | Still Spanish: the cookie remembers |
 | `/?day=sat&lang=ru` | Russian, and a plural with a different form for 3 |
-| `/?lang=fr` | English: there is no French file, so the request is ignored |
+| `/?lang=fr` | No French file, so the request is ignored and the rule carries on to the cookie |
 
 ```sh
 npm run i18n:check   # the three checks
