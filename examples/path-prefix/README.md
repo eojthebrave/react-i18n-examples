@@ -12,6 +12,34 @@ These are **not full apps**. Each folder holds only the files that differ from
 the standalone example of the same stack. English has no prefix; other
 languages have `/es`, `/ru`.
 
+## How to read this folder
+
+Read the standalone example for your stack first. Then open each file here
+next to the file it replaces. Every file starts with a comment that says what
+it replaces and what changed, and the tables below give the pairs. The point
+of the comparison is to see how much more code the prefix approach needs, so
+you can decide whether an app is worth it.
+
+## Why prefixes cost more
+
+With the default rule the language lives outside the address: in a cookie.
+The app's routes, links and server do not know translation exists, and adding
+it changes none of them.
+
+With prefixes the language is part of every address. So everything that
+makes or reads an address has to take part:
+
+- **Every link and every navigation call** must add the current prefix. One
+  that is forgotten sends the visitor back to English, with no error.
+- **The server or host** must answer `/es/about` with the page for `/about`.
+- **The router** must be told about the prefix, or be given cleaned-up
+  addresses.
+- **Odd addresses** (`/ES/`, `/zz/about`, old bookmarks) need a decision
+  each, in code.
+
+What you get for that is real: one address per page per language. Links keep
+their language when shared, and a search engine can list each language.
+
 ## What you give up, and what you take on
 
 - No cookie and no browser-language detection: the address alone decides.
@@ -64,7 +92,8 @@ them.
 | `vite/i18n.ts` | `src/i18n.ts` |
 | `vite/LanguageSwitcher.hash.tsx` | `src/LanguageSwitcher.tsx` |
 
-**B. Prefix with real paths** (`/es/about`). Needs `BrowserRouter`.
+**B. Prefix with real paths** (`/es/about`). Needs `BrowserRouter`. This is
+the variant that gives each page its own address in each language.
 
 | File | Replaces |
 |---|---|
@@ -77,6 +106,10 @@ For both, also remove the cookie settings from `src/config.ts` if nothing
 else uses them.
 
 ### The `base: './'` pitfall
+
+`base` tells Vite what to write in front of the script's address in
+`index.html`. `'./'` means "next to this page", which is right while every
+page is at the root.
 
 **Change `base` in `vite.config.ts` from `'./'` to `'/'`.** With `'./'` the
 page at `/es/` asks for its script at `/es/assets/...`. A static host answers

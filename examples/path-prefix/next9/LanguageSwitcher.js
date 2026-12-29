@@ -1,4 +1,9 @@
 // OPTIONAL. Replaces components/LanguageSwitcher.js for path prefixes.
+//
+// The default switcher links to the same page with ?lang= added. This one
+// links to the same page under another prefix: /about becomes /es/about.
+// splitLang() takes the current prefix off first, so switching from Spanish
+// to Russian does not produce /ru/es/about.
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 

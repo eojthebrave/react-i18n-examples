@@ -1,4 +1,8 @@
 // OPTIONAL. New file lib/localized-nav.js for path prefixes.
+//
+// This file is the real price of path prefixes on Next 9. The default
+// approach (../standalone-next9) has nothing like it, because there the
+// language is not in the address and links need no change at all.
 import React from 'react';
 import Link from 'next/link';
 import Router, { useRouter } from 'next/router';

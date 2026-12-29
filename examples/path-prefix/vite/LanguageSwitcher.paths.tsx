@@ -1,4 +1,9 @@
 // OPTIONAL. Replaces src/LanguageSwitcher.tsx for prefixes with real paths.
+//
+// The default switcher is buttons that change the language in place. With
+// prefixes the language is part of the address, so the switcher becomes
+// links to the same route under another prefix, and following one loads the
+// page again.
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SUPPORTED_LANGS, LANG_NAMES } from './config';

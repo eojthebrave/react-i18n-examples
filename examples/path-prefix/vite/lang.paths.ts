@@ -2,6 +2,16 @@
 // app uses real paths (BrowserRouter), not hash routing. English has no
 // prefix:
 //   /about      /es/about
+//
+// Read ../README.md first: prefixes are not the recommended default.
+//
+// This is variant B, the full version: every route has its own address in
+// every language, which is what a search engine or a shared link needs. It
+// is also the bigger change. The app must move from HashRouter to
+// BrowserRouter, the host must serve index.html for every path, and this
+// file has to tidy up every odd address a visitor might arrive with,
+// because there is no server to do it. Compare the default,
+// ../standalone-vite/src/lang.ts, which only reads a parameter.
 import { SUPPORTED_LANGS, DEFAULT_LANG } from './config';
 
 // Router basename for a language ('' for English) and the address of a route

@@ -1,4 +1,11 @@
 // OPTIONAL. Replaces src/App.tsx for prefixes with real paths.
+//
+// Two changes from ../standalone-vite/src/App.tsx, and both come from
+// leaving hash routing: the router is given the language prefix as its
+// "basename", and the app gains its own "not found" page.
+//
+// Note the new string below ('notFound'). It would have to be extracted and
+// translated like any other; that was not done for this optional file.
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from './i18n';

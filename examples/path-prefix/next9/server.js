@@ -1,5 +1,12 @@
 // OPTIONAL. Replaces server.js for path prefixes: a plain Node server that
 // renders /es/about with the page at /about.
+//
+// The default server (../standalone-next9/server.js) has no language code in
+// it at all. This one has to know the languages, because Next 9 only has a
+// page at /about. A request for /es/about must be answered by that page,
+// while the address the app sees keeps its prefix so the app can read the
+// language from it. If your app sits behind another server, this routing has
+// to be written again for that server.
 const http = require('http');
 const { parse } = require('url');
 const next = require('next');
