@@ -68,6 +68,8 @@ Playwright 1.59. "Tested locally" means on one machine, once or twice.
 - **Dependencies.** All versions are pinned and lockfiles are committed.
   Confirm each package name and source yourself. The React 16 examples need
   old major versions: `i18next` 23.16.8 and `react-i18next` 13.5.0.
+- **The Next 9 example uses old packages on purpose** and must not be
+  deployed. See its README.
 - **Action versions.** The workflows use `actions/checkout@v4` and
   `actions/setup-node@v4`. Check these against the current releases.
 - **`i18next-cli` has commands that send text to an outside service**

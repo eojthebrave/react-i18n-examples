@@ -69,6 +69,12 @@ part of this repo.
 
 ## Dependencies
 
+**Do not deploy this example.** Next 9.0.6 and React 16.8.5 are years old and
+pull in packages with known security problems (26 entries in the lockfile
+are marked deprecated by their authors). They are here only because apps of
+this age exist and need a worked example. One of those deprecation notices,
+copied into `package-lock.json` by npm, contains its author's email address.
+
 All pinned. `i18next` 23.16.8 and `react-i18next` 13.5.0 are old major
 versions: current `react-i18next` needs React 18. `i18next-cli` 1.99.1 is for
 development only.
