@@ -9,6 +9,21 @@
 # problem ("the English file does not match the code"). This one carries on:
 # it updates the files inside the runner only (nothing is committed) and
 # reports what a translator has to do.
+#
+# Why you might want it: the required workflow tells a developer "English
+# changed, run extract". Only after they do that does the next failure say
+# which languages are incomplete. This one skips ahead and prints the full
+# to-do list in one go: each changed string, and each language that now
+# needs it. That list is what to hand to whoever translates.
+#
+# Why you might not: it is more script, and it depends on the wording of
+# the tool's printed output (see the note in the step below). The required
+# workflow alone is enough to stop an untranslated change being merged.
+#
+# The runner is a fresh, temporary machine. Changing files there changes
+# nothing in the repository, and the job has read access only.
+#
+# How to add it to an app: ../../docs/checks-on-github.md
 name: Strings needing translation
 
 on:
@@ -53,16 +68,32 @@ jobs:
           PRIMARY: ${{ inputs.primary-language }}
         run: |
           CLI="npx --no-install i18next-cli"
+          # The tool draws a progress spinner. Drop those lines from the log.
           strip() { grep -v '⠋' || true; }
+
+          # Part 1. Ask the tool what "extract" would change, without
+          # changing anything. Lines that start with ~ + or - are its list
+          # of changed, added and removed English strings.
 
           echo "English text changed in the code but not yet extracted (empty if none):"
           $CLI extract --ci --dry-run --sync-primary 2>&1 | strip | grep -E '^\s+[~+-] ' | grep -v ': ""$' || true
           echo
 
+          # Part 2. Do what the developer would do next.
           # Update the files in this runner only. A translation whose English
           # changed is emptied; a new string is added empty.
           $CLI extract --sync-all > /dev/null 2>&1
 
+          # Part 3. Ask for the status of each language in turn. Whatever is
+          # now empty or missing is what needs translating.
+          #
+          # WEAK SPOT: the two grep lines below pick the strings out of the
+          # tool's printed text by the words "untranslated" and "missing".
+          # If a new version of the tool words it differently, the list
+          # comes out empty or wrong. Whether the job passes or fails does
+          # not depend on that: it comes from the tool's exit code. The tool
+          # is pinned in package.json; read this output again after an
+          # upgrade.
           failed=0
           for dir in "$LOCALES_DIR"/*/; do
             lang="$(basename "$dir")"
@@ -72,6 +103,8 @@ jobs:
               echo "Strings that need translating into \"$lang\":"
               grep -E '\((untranslated|missing)[^)]*\)' "status-$lang.txt" || strip < "status-$lang.txt"
               echo
+              # The same list again for the run's summary page, which is
+              # easier to find than the log.
               {
                 echo "### Strings that need translating into \`$lang\`"
                 echo '```'

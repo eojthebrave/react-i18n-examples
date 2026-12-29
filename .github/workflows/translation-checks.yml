@@ -4,26 +4,48 @@
 # Reusable workflow: checks an app's translation files.
 # Copy this file into an app's repo, or call it from another workflow (see
 # example-caller.yml).
+#
+# What it is for: the three commands below are the same three that
+# check.sh runs on a developer's machine. Running them here, on every pull
+# request, means nobody has to remember to. A pull request that changes
+# English text without updating the translations shows a red mark, and the
+# failing step's name says which of the three things is wrong.
+#
+# "Reusable" means this file does nothing by itself. It has no trigger of its
+# own, only "workflow_call": another workflow has to call it, and that
+# workflow decides when. Keeping the trigger out of this file is what lets
+# the same file be copied into any app unchanged.
+#
+# How to add it to an app: ../../docs/checks-on-github.md
+# What the three commands check: ../../checks/README.md
 name: Translation checks
 
 on:
   workflow_call:
+    # The caller can pass these. Both have defaults, so an app whose
+    # package.json is at the root of its repository passes nothing.
     inputs:
       working-directory:
         description: Folder that holds the app's package.json and i18next.config file
         type: string
         default: .
+      # This is the Node that runs the tool, not the Node the app runs on.
+      # They are kept apart so an app pinned to an old Node can still be
+      # checked with a current tool.
       node-version:
         description: Node version used to run i18next-cli (the app itself may need an older one)
         type: string
         default: '24'
 
+# The job only reads the code. Saying so means that even if something in the
+# job went wrong, it could not change the repository.
 permissions:
   contents: read
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    # Every "run" step below starts in the app's folder.
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
@@ -32,11 +54,24 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node-version }}
+      # "npm ci" installs exactly what the lockfile says, including the
+      # pinned i18next-cli. An app that uses yarn needs its own command here.
       - name: Install
         run: npm ci
+      # The three checks are separate steps, not one call to check.sh, so the
+      # list of steps on GitHub shows at a glance which one failed. The step
+      # names are written as the question each one answers.
+      #
+      # 1. Fails when English text in the code was changed, added or removed
+      #    and "npm run i18n:extract" was not run. Changes no file.
       - name: English file matches the code
         run: npx --no-install i18next-cli extract --ci --dry-run --sync-primary
+      # 2. Fails when a language has an empty or missing string. After an
+      #    English change this stays red until the translations are updated.
       - name: Every language has every string
         run: npx --no-install i18next-cli status
+      # 3. Fails when a translation lost or renamed a {{placeholder}} or a
+      #    numbered tag, or when new text in the code is not wrapped for
+      #    translation.
       - name: Placeholders match the English
         run: npx --no-install i18next-cli lint

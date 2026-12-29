@@ -4,6 +4,24 @@ Three commands, run on every pull request. Each exits with a non-zero code on
 a problem. They come from `i18next-cli` (pinned at 1.99.1); there is no custom
 checker.
 
+## Why there are checks at all
+
+Without a translation management system, nothing sends a translator a
+message when a developer changes a sentence. The translation files are just
+files in the repo, and they go stale silently: the English page changes and
+the Spanish page keeps saying the old thing.
+
+The checks are what replaces that message. They compare three things that
+must agree: the text in the code, the generated English file, and each
+translated file. When they disagree, the pull request fails, and the failure
+says what to do next. The translation work then happens in the same pull
+request as the English change, where a reviewer can see both.
+
+To watch this happen before reading further, run the demo
+([below](#the-demo)). Its script, `demo.sh`, is commented step by step.
+
+## The three commands
+
 ```sh
 npx --no-install i18next-cli extract --ci --dry-run --sync-primary
 npx --no-install i18next-cli status
@@ -11,7 +29,11 @@ npx --no-install i18next-cli lint
 ```
 
 `check.sh` in each example runs the three in order and stops at the first
-failure. `npm run i18n:check` calls it.
+failure. `npm run i18n:check` calls it. The file is commented line by line.
+
+The order matters. Each check assumes the one before it passed: there is no
+point asking whether Spanish is complete while the English file is itself
+out of date.
 
 ## What each one catches
 
@@ -21,7 +43,9 @@ failure. `npm run i18n:check` calls it.
 | `status` | A language has an empty string, or is missing a string or a plural form |
 | `lint` | A translation has a different `{{placeholder}}` or numbered tag (`<1>`) from the English. Also fails on new hard-coded text in the code that is not wrapped for translation |
 
-Two settings make this work. Both are in every example's config and set-up:
+Two settings make this work. Both are in every example's config and set-up.
+Leave either one out and the checks still run, and still pass, but they no
+longer protect anything:
 
 - **`lint: { checkTranslationPlaceholders: 'error' }`** in the i18next-cli
   config. Without it a wrong placeholder is only a warning.
@@ -35,6 +59,9 @@ updates the English file and **empties that string in every other language**.
 [when English changes](../docs/when-english-changes.md).
 
 ## What they do NOT catch
+
+The checks compare shapes: keys, placeholders, tags. They cannot read. A
+translation with the right shape and the wrong words passes all three.
 
 Tried on a scratch copy of `examples/standalone-next9` unless marked.
 

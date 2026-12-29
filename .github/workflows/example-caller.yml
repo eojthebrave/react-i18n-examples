@@ -10,10 +10,18 @@
 #
 # Check the action versions (actions/checkout, actions/setup-node) against
 # their current releases before use. They were current on 2026-12-29.
+#
+# How the pieces fit: this file is the only one with a trigger. It says WHEN
+# to check (on a pull request) and WHAT to check (which folders). The two
+# files it calls say HOW. An app needs one small file like this one, plus a
+# copy of translation-checks.yml. See ../../docs/checks-on-github.md
 name: Translations
 
 on:
   pull_request:
+    # Only run when something that can affect the result changed. A pull
+    # request that edits only the docs starts nothing. In an app's own repo
+    # this filter can be dropped: the checks take a few seconds.
     paths:
       - 'checks/minimal-app/**'
       - 'examples/**'
@@ -23,6 +31,10 @@ permissions:
   contents: read
 
 jobs:
+  # A matrix runs the same job once per entry, side by side. This repo has
+  # four folders to check; an app has one and needs no matrix.
+  # "fail-fast: false" lets every entry finish, so one failing example does
+  # not hide the result of the others.
   checks:
     strategy:
       fail-fast: false

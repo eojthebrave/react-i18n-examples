@@ -3,6 +3,11 @@
 offline: valid YAML, a trigger, jobs, and that local "uses:" targets exist.
 This is NOT a substitute for running them on GitHub.
 Needs PyYAML.  Run from the repo root: python3 scripts/validate-workflows.py
+
+A helper for working on this repo, not part of the approach. An app does not
+need it. It catches the cheap mistakes (a typing error in the YAML, a
+workflow that calls a file that was renamed) before a push. It cannot tell
+whether a workflow does the right thing: only a run on GitHub shows that.
 """
 import pathlib
 import sys

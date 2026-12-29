@@ -1,4 +1,13 @@
 #!/bin/sh
+# A helper for working on this repo, not part of the approach. An app does
+# not need it.
+#
+# Why it exists: a workflow can normally only be tried by pushing to GitHub
+# and waiting. The interesting part of strings-needing-translation.yml is
+# one shell script inside the YAML. This pulls that script out and runs it
+# here, so it can be tried in seconds. The step's script is read from the
+# workflow file each time, so what runs here is what GitHub would run.
+#
 # Runs the "List strings that need translating" step of
 # .github/workflows/strings-needing-translation.yml on this machine, in the
 # given app folder, the way a GitHub runner would run it under bash.
