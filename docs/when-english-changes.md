@@ -75,7 +75,8 @@ every language file.
 ## On GitHub
 
 The [workflows](../.github/workflows) run the same checks on each pull
-request. The optional one lists the strings that need translating.
+request. The optional one lists the strings that need translating. See
+[checks on GitHub](checks-on-github.md) for how to add them to an app.
 **They have not been run on GitHub yet.**
 
 ## Tested and not tested

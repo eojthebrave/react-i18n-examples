@@ -63,7 +63,8 @@ Read every edit the tool made. Then:
 - **Check every wrapped string that is also used as a key or compared with
   data.** If a displayed string is looked up in an object, sent to a server,
   or compared with a value from data, translating it will break the app.
-  Keep the English value for the lookup and translate only what is shown.
+  Keep a fixed id or the English value for the lookup and translate only
+  what is shown.
 - **Dates, numbers, day and month names:** do not translate hard-coded
   formats or name lists. Use `Intl.DateTimeFormat` and `Intl.NumberFormat`
   with the current language.

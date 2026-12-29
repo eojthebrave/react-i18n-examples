@@ -1,6 +1,6 @@
 # Translating React apps with i18next: examples
 
-Examples and short guides for a small team that has to make about ten
+Examples and short guides for a small team that has to make several
 existing React apps translatable, without a translation management system.
 
 **Most of the code and text in this repository was written with AI assistance
@@ -33,7 +33,7 @@ It is examples and documentation to copy from, not anyone's real app.
 
 | Folder | What is in it |
 |---|---|
-| `docs/` | [convert an app](docs/convert-an-app.md), [first translation](docs/first-translation.md), [when English changes](docs/when-english-changes.md), [choosing the language](docs/choosing-the-language.md), [what the checks miss](docs/what-the-checks-miss.md), [troubleshooting](docs/troubleshooting.md) |
+| `docs/` | [convert an app](docs/convert-an-app.md), [first translation](docs/first-translation.md), [when English changes](docs/when-english-changes.md), [choosing the language](docs/choosing-the-language.md), [what the checks miss](docs/what-the-checks-miss.md), [checks on GitHub](docs/checks-on-github.md), [troubleshooting](docs/troubleshooting.md) |
 | `examples/standalone-next9/` | Full app. Language rule on the server and in the browser, switcher, class and function components |
 | `examples/standalone-vite/` | Full app. The same rule in the browser, TypeScript, hooks |
 | `examples/embedded-drupal/` | Small app for a CMS page. Takes its language from the page. Static test pages included |

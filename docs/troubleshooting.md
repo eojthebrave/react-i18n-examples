@@ -1,8 +1,8 @@
 # Troubleshooting
 
 Problems met while building this, and what fixed them. "Seen here" means it
-was reproduced in this repo. "From the trials" means it was seen in two
-earlier trial conversions and not reproduced here.
+was reproduced in this repo. "From the trials" means it was seen in earlier
+trials on other apps and not reproduced here.
 
 ## Config and checks
 

@@ -21,6 +21,10 @@ tests still pass" only means something if you know what passed before.
 npm ci && npm run build && npm test 2>&1 | tee ../before.txt
 ```
 
+The commands on this page use npm. If the app uses yarn, use its equivalents
+(`yarn install --frozen-lockfile`, `yarn add --exact`, `yarn run`). Only npm
+was used in this repo.
+
 ## 2. Add the packages
 
 Pin exact versions.
@@ -88,7 +92,9 @@ addresses, data.
 <meta name="viewport" content="width=device-width" />
 ```
 
-Text that stays in English on purpose needs a comment, or `lint` fails later:
+Text that stays in English on purpose needs a comment, or `lint` fails later
+(the comment was tried here on `checks/minimal-app`: without it `lint` exits
+with 1, with it 0):
 
 ```jsx
 {/* A place name: not translated. i18next-instrument-ignore-next-line */}
@@ -134,7 +140,8 @@ const row = table[title];
 const row = table[step.id];
 ```
 
-One of the two trial apps had exactly this.
+One of the two trial apps had exactly this. If the data has no fixed id,
+keep the English value for the lookup and translate only what is shown.
 
 ## 8. Replace hard-coded date and number formats
 

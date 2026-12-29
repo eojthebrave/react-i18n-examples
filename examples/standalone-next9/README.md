@@ -45,7 +45,7 @@ writes Node's response (`ctx.res`). Next passes both to `_app.js` and
 `_document.js`. So the only requirement is that your server hands Node's raw
 request and response to Next. On hapi these are `request.raw.req` and
 `request.raw.res`, which a hapi adapter for Next already passes on.
-An earlier trial ran the same two functions behind hapi 17. That server is not
+An earlier trial ran the same two functions behind hapi. That server is not
 part of this repo.
 
 ## Tested

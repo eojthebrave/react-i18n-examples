@@ -1,0 +1,88 @@
+# Checks on GitHub
+
+How to run the three checks on every pull request of an app.
+
+**Nothing on this page has been run on GitHub yet.** The workflow files were
+written and parsed offline, and the commands in them were run by hand. Expect
+to fix things on the first run.
+
+## The two workflows
+
+| File | What it does | Needed? |
+|---|---|---|
+| `.github/workflows/translation-checks.yml` | Runs the three checks. Fails at the first problem | Yes |
+| `.github/workflows/strings-needing-translation.yml` | When English changed, fails and lists every string to translate, per language, in the log and the run summary. Commits nothing and posts no comment | Optional |
+
+Both are reusable workflows: they do nothing until another workflow calls
+them. `example-caller.yml` is the caller for this repo.
+
+## Add them to an app
+
+There are two ways. Start with the first.
+
+**Copy.** Copy `translation-checks.yml` into the app's `.github/workflows/`
+folder and add a caller next to it:
+
+```yaml
+name: Translations
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  translations:
+    uses: ./.github/workflows/translation-checks.yml
+```
+
+Each app then has its own copy, and a fix has to be made in every app.
+
+**Call one shared copy.** Keep the workflows in one repository and call them
+from each app:
+
+```yaml
+jobs:
+  translations:
+    uses: OWNER/REPO/.github/workflows/translation-checks.yml@TAG
+```
+
+One place to fix. The shared repository must be public, or in the same
+organisation with access to its workflows allowed in its settings. Use a tag
+or a commit for `TAG`, not a branch, so an app does not change under you.
+
+## Inputs
+
+| Input | Default | When to set it |
+|---|---|---|
+| `working-directory` | `.` | The app is in a sub-folder of its repository (a monorepo) |
+| `node-version` | `24` | Only if `i18next-cli` needs another version. This is the Node that runs the checks, not the one the app runs on, so an app pinned to an old Node can keep it |
+| `locales-directory` | `locales` | Optional workflow only: the string files are somewhere else |
+| `primary-language` | `en` | Optional workflow only |
+
+## Things to change for your app
+
+- **The install step is `npm ci`.** An app that uses yarn, or a monorepo with
+  workspaces, needs its own install command there. Not tried.
+- **An old app may not install on a new Node.** Then install `i18next-cli` by
+  itself in the workflow and run the checks with that. Not tried.
+- **Action versions.** The files use `actions/checkout@v4` and
+  `actions/setup-node@v4`. Check them against the current releases.
+- **Make the check required** in the repository's branch rules, or a failing
+  check can still be merged.
+
+## Known weak spot
+
+The optional workflow finds its list by searching the tool's printed output
+for the words "untranslated" and "missing". A new version of `i18next-cli`
+could change that wording, and the list would then be empty or wrong. The
+job would still fail when it should, because that comes from the tool's exit
+code. `i18next-cli` is pinned for this reason: read the output again when you
+upgrade it.
+
+## Tested and not tested
+
+- Tested here: the three commands, by hand, on a clean clone, in all four app
+  folders. The listing script, by hand under bash, on a copy of the Vite
+  example with two changed strings and one new one.
+- **Not tested: everything else on this page.** Triggers, the matrix in
+  `example-caller.yml`, calling a workflow from another repository, runners,
+  action versions, yarn, required checks.
