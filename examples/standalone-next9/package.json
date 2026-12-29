@@ -1,0 +1,23 @@
+{
+  "name": "example-standalone-next9",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Made-up 'Library hours' app: Next 9, React 16, server-rendered, translated with i18next",
+  "scripts": {
+    "build": "NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--openssl-legacy-provider next build",
+    "start": "NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production node server.js",
+    "dev": "NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--openssl-legacy-provider NODE_ENV=development node server.js",
+    "i18n:extract": "i18next-cli extract --sync-all",
+    "i18n:check": "sh check.sh"
+  },
+  "dependencies": {
+    "i18next": "23.16.8",
+    "next": "9.0.6",
+    "react": "16.8.5",
+    "react-dom": "16.8.5",
+    "react-i18next": "13.5.0"
+  },
+  "devDependencies": {
+    "i18next-cli": "1.99.1"
+  }
+}

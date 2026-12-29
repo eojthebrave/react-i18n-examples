@@ -1,0 +1,13 @@
+{
+  "aboutBody": "This is a made-up example. The branches and their hours are invented.",
+  "aboutTitle": "About these hours",
+  "back": "Back to the hours",
+  "closed": "Closed",
+  "day": "Day",
+  "intro": "Choose a day to see which branches are open. Hours can change on holidays: <1>about these hours</1>.",
+  "language": "Language",
+  "openCount_one": "{{count}} branch is open on this day.",
+  "openCount_other": "{{count}} branches are open on this day.",
+  "openHours": "Open from {{opens}} to {{closes}}",
+  "title": "Library hours"
+}
