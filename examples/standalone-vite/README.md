@@ -61,3 +61,6 @@ npm run i18n:extract # after changing English text in the code
 - A shared cookie on a parent domain.
 - A real static host. `serve.mjs` only imitates one.
 - Any browser other than Chromium.
+
+The translation checks for this example run on each pull request through
+`.github/workflows/example-caller.yml`.
