@@ -17,8 +17,8 @@ failure. `npm run i18n:check` calls it.
 
 | Command | Fails when |
 |---|---|
-| `extract --ci --dry-run --sync-primary` | The English file does not match the code: English text was added, removed or changed and nobody ran `npm run i18n:extract`. Prints the old and new text. Changes no file |
-| `status` | A language is missing a string or a plural form, has an empty string, or a file is not valid JSON |
+| `extract --ci --dry-run --sync-primary` | The files do not match the code: English text was added, removed or changed and nobody ran `npm run i18n:extract` (it prints the old and new text); or a language file has a key missing, a plural form missing, a key that is not in the code, or is not valid JSON. Changes no file |
+| `status` | A language has an empty string, or is missing a string or a plural form |
 | `lint` | A translation has a different `{{placeholder}}` or numbered tag (`<1>`) from the English. Also fails on new hard-coded text in the code that is not wrapped for translation |
 
 Two settings make this work. Both are in every example's config and set-up:

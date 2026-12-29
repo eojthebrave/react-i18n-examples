@@ -1,0 +1,222 @@
+# Convert an app
+
+The same 14 steps for every app. Steps marked with a stack apply only to it.
+Do them in order. Budget most of your time for steps 5 to 7: they need
+judgement, not typing.
+
+Where this comes from: two trial conversions of real apps (one server-rendered
+on Next 9, one embedded in a CMS page). The examples in this repo were built
+afterwards from what was learned. **No app has been converted by following
+this page yet.**
+
+A coding agent can do much of this. See the
+[prompt](../prompts/convert-an-app.md). A person still reads every change.
+
+## 1. Record the starting state
+
+Install, build, run the tests. Write down what already fails. Later, "the
+tests still pass" only means something if you know what passed before.
+
+```sh
+npm ci && npm run build && npm test 2>&1 | tee ../before.txt
+```
+
+## 2. Add the packages
+
+Pin exact versions.
+
+```sh
+# React 16 apps: current react-i18next needs React 18, so use this older pair
+npm install --save-exact i18next@23.16.8 react-i18next@13.5.0
+# React 18 apps: the versions the Vite example uses
+npm install --save-exact i18next@27.2.17 react-i18next@18.0.5
+# every app, for development only
+npm install --save-dev --save-exact i18next-cli@1.99.1
+```
+
+## 3. Copy the shared files
+
+| Kind of app | Copy from | Files |
+|---|---|---|
+| Server-rendered (Next 9) | `examples/standalone-next9` | `i18next.config.mjs`, `check.sh`, `lib/config.js`, `lib/lang.js`, `lib/i18n.js`, `components/LanguageSwitcher.js`, and the language parts of `pages/_app.js` and `pages/_document.js` |
+| Browser-only (Vite) | `examples/standalone-vite` | `i18next.config.mjs`, `check.sh`, `src/config.ts`, `src/lang.ts`, `src/i18n.ts`, `src/LanguageSwitcher.tsx` |
+| Embedded in a CMS page | `examples/embedded-drupal` | `i18next.config.mjs`, `check.sh`, `src/pageLanguage.js`, `src/i18n.js` |
+
+Then set `extract.input` in the config to where your source files are, and
+add the two npm scripts:
+
+```json
+"i18n:extract": "i18next-cli extract --sync-all",
+"i18n:check": "sh check.sh"
+```
+
+Start with `locales: ['en']` only. Languages come in step 13.
+
+## 4. Run `instrument`, and commit its raw output alone
+
+`instrument` finds hard-coded text and wraps it. Look first, then run it.
+
+```sh
+npx --no-install i18next-cli instrument --dry-run   # read the list
+npx --no-install i18next-cli instrument
+git add -A && git commit -m "Raw output of i18next-cli instrument, nothing edited"
+```
+
+The separate commit lets a reviewer see your hand fixes apart from the tool's
+edits. A dry run on a small made-up file here printed, among others:
+
+```
+5: "Holiday closures" → holidayClosures
+9: "width=device-width, initial-scale=1" → widthdevicewidthInitialscale1
+15: "Elm Street Branch" → elmStreetBranch
+```
+
+The first is text. The second is a technical value and the third is data.
+That is step 5.
+
+In the trials the tool got 67% and 87% of its edits right. Read all of them.
+
+## 5. Read every edit
+
+**Undo what is not text.** Selectors, technical values, people's names,
+addresses, data.
+
+```jsx
+// wrong: the tool wrapped a technical value
+<meta name="viewport" content={t('widthdevicewidth', 'width=device-width')} />
+// right: put it back
+<meta name="viewport" content="width=device-width" />
+```
+
+Text that stays in English on purpose needs a comment, or `lint` fails later:
+
+```jsx
+{/* A place name: not translated. i18next-instrument-ignore-next-line */}
+<span>Springfield</span>
+```
+
+**Rejoin sentences** split at a variable or a tag. A translator needs the
+whole sentence, because word order differs between languages.
+
+```jsx
+// wrong: three fragments
+{t('returnsDue', 'Returns are due on')} {day}{t('fullStop', '.')}
+// right: one string with a placeholder
+{t('returnsDue', 'Returns are due on {{day}}.', { day })}
+```
+
+**Split keys** where one English word has two meanings.
+
+```jsx
+<label>{t('searchLabel', 'Search')}</label>     {/* a noun */}
+<button>{t('searchButton', 'Search')}</button>  {/* a verb */}
+```
+
+## 6. Search for what it missed
+
+The tool misses text that is not directly in JSX. Search the code for:
+
+- strings passed as function arguments: `renderStep('Getting started', ...)`
+- object fields: `{ label: 'Opening hours' }`
+- `&&`, `||` and `? :` expressions: `closed && 'Closed today'`
+- attributes on a tag inside a wrapped sentence: `<a title="Opening hours">`
+- arrays of labels
+
+## 7. Check whether a displayed string is also a key
+
+If the app shows a string and also uses it to look something up or compares
+it with data, translating it breaks the app without any error.
+
+```js
+// 'Reference desk' is shown AND used to find the row. Translated, the row is never found.
+const row = table[title];
+// keep a fixed id for the lookup, translate only what is shown
+const row = table[step.id];
+```
+
+One of the two trial apps had exactly this.
+
+## 8. Replace hard-coded date and number formats
+
+Do not translate format strings or lists of day and month names. Ask the
+runtime.
+
+```js
+new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(date)  // "sábado"
+new Intl.NumberFormat(lang).format(1234.5)
+```
+
+The examples do this for day names (`dayName()` in each example's data file).
+On an old Node (12 was seen in a trial) the server's `Intl` may only know
+English. Then format dates another way on the server.
+
+## 9. Server-rendered apps only (Next 9)
+
+- Use the translator of the current request, never the global one. In a
+  function component: `useTranslation()`. In a class component:
+
+  ```jsx
+  render() {
+    return <Translation>{(t, { lng }) => this.renderPage(t, lng)}</Translation>;
+  }
+  ```
+
+  `instrument` writes `i18next.t(...)`. Replace every one.
+- Set `<html lang>` in `_document.js`.
+- Add `<I18nextProvider>` in `_app.js`, and in Storybook or any test set-up
+  that renders components.
+
+Browser-only and embedded apps skip this step. In an embedded app,
+`i18next.t()` in a class component is fine.
+
+## 10. Extract, then read the English file top to bottom
+
+```sh
+npm run i18n:extract
+```
+
+Read `locales/en/translation.json` as a translator would. Is every entry a
+whole sentence? Is anything unclear without seeing the page? Fix out-of-date
+English now, in the code, before it is translated into every language.
+
+## 11. Run the checks. Show that English output has not changed
+
+```sh
+npm run i18n:check
+```
+
+Then compare English before and after: snapshot tests if they passed in
+step 1, or the visible text of each page.
+
+## 12. List the text that is not in the strings file
+
+A translated page can still be partly English. Write down each source and who
+owns it.
+
+| Typical source | Example |
+|---|---|
+| Data from a database or service | branch names, addresses |
+| Data files in the repo (JSON, YAML) | long descriptions |
+| Shared header and footer components | converted once, in their own package |
+| The CMS page around an embedded app | title, menus |
+| Emails, PDFs, framework error pages | |
+
+## 13. Add languages
+
+Add the code to `locales` in the config, to the app's language list, and
+import the new file in the set-up file. Then follow
+[first translation](first-translation.md).
+
+## 14. Look at each language in a browser
+
+Check long words that break the layout, the plural forms with 1, 3 and 5, and
+a language with no file (it must fall back to English). The `test/` folder of
+each example shows one way to script this.
+
+## Stack notes
+
+| Stack | Notes |
+|---|---|
+| Next 9, React 16 | The build needs `NODE_OPTIONS=--openssl-legacy-provider` on Node 17 and later. Old TypeScript may not read i18next's types: see [troubleshooting](troubleshooting.md). The language must be chosen per request |
+| Vite, React 18 | Current packages work. No Vite app has been through a full conversion; only the example here was built |
+| Embedded in a CMS page | The page's language wins; no switcher. Links to other pages of the site need the page's path prefix |
