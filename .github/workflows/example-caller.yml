@@ -1,14 +1,51 @@
-# Runs the translation checks on pull requests that touch app text.
-# NOT YET RUN ON GITHUB.
+# NOT YET RUN ON GITHUB. Written and syntax-checked offline.
+#
+# Example of calling the reusable workflows. In this repo it runs them for the
+# minimal app and for each example. In an app's own repo, drop the matrix and
+# pass that app's folder (or nothing, when the app is at the repo root):
+#
+#   jobs:
+#     translations:
+#       uses: ./.github/workflows/translation-checks.yml
+#
+# Check the action versions (actions/checkout, actions/setup-node) against
+# their current releases before use.
 name: Translations
 
 on:
   pull_request:
     paths:
       - 'checks/minimal-app/**'
+      - 'examples/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
 
 jobs:
-  translations:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - checks/minimal-app
+          - examples/standalone-next9
+          - examples/standalone-vite
+          - examples/embedded-drupal
     uses: ./.github/workflows/translation-checks.yml
     with:
-      working-directory: checks/minimal-app
+      working-directory: ${{ matrix.app }}
+
+  # Optional. Remove this job if the failure from "checks" is enough.
+  needs-translation:
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - checks/minimal-app
+          - examples/standalone-next9
+          - examples/standalone-vite
+          - examples/embedded-drupal
+    uses: ./.github/workflows/strings-needing-translation.yml
+    with:
+      working-directory: ${{ matrix.app }}

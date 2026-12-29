@@ -1,0 +1,90 @@
+# NOT YET RUN ON GITHUB. Written and syntax-checked offline. The script in the
+# "List strings" step was run by hand under bash on a clean clone; the
+# workflow itself was not.
+#
+# OPTIONAL reusable workflow. When a pull request changes English text, this
+# job FAILS and its log lists every string that needs translating, per
+# language. It posts no comment and needs no write access.
+#
+# How it differs from translation-checks.yml: that one stops at the first
+# problem ("the English file does not match the code"). This one carries on:
+# it updates the files inside the runner only (nothing is committed) and
+# reports what a translator has to do.
+name: Strings needing translation
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Folder that holds the app's package.json and i18next.config file
+        type: string
+        default: .
+      locales-directory:
+        description: Folder with one sub-folder per language, relative to working-directory
+        type: string
+        default: locales
+      primary-language:
+        description: The source language's folder name
+        type: string
+        default: en
+      node-version:
+        type: string
+        default: '24'
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Install
+        run: npm ci
+      - name: List strings that need translating
+        shell: bash
+        env:
+          LOCALES_DIR: ${{ inputs.locales-directory }}
+          PRIMARY: ${{ inputs.primary-language }}
+        run: |
+          CLI="npx --no-install i18next-cli"
+          strip() { grep -v '⠋' || true; }
+
+          echo "English text changed in the code but not yet extracted (empty if none):"
+          $CLI extract --ci --dry-run --sync-primary 2>&1 | strip | grep -E '^\s+[~+-] ' | grep -v ': ""$' || true
+          echo
+
+          # Update the files in this runner only. A translation whose English
+          # changed is emptied; a new string is added empty.
+          $CLI extract --sync-all > /dev/null 2>&1
+
+          failed=0
+          for dir in "$LOCALES_DIR"/*/; do
+            lang="$(basename "$dir")"
+            [ "$lang" = "$PRIMARY" ] && continue
+            if ! $CLI status "$lang" --hide-translated > "status-$lang.txt" 2>&1; then
+              failed=1
+              echo "Strings that need translating into \"$lang\":"
+              grep -E '\((untranslated|missing)[^)]*\)' "status-$lang.txt" || strip < "status-$lang.txt"
+              echo
+              {
+                echo "### Strings that need translating into \`$lang\`"
+                echo '```'
+                grep -E '\((untranslated|missing)[^)]*\)' "status-$lang.txt" || strip < "status-$lang.txt"
+                echo '```'
+              } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            fi
+            rm -f "status-$lang.txt"
+          done
+
+          if [ "$failed" = 1 ]; then
+            echo "::error::Some strings need translating. The list is in this step's log and in the run summary. Run 'npm run i18n:extract', translate the emptied strings in each language file, and push again."
+            exit 1
+          fi
+          echo "Every string is translated in every language."

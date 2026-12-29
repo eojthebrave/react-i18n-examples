@@ -1,19 +1,22 @@
+# NOT YET RUN ON GITHUB. Written and syntax-checked offline. The three
+# commands below were run by hand on a clean clone; the workflow itself was not.
+#
 # Reusable workflow: checks an app's translation files.
 # Copy this file into an app's repo, or call it from another workflow (see
-# example-caller.yml). NOT YET RUN ON GITHUB: written offline.
+# example-caller.yml).
 name: Translation checks
 
 on:
   workflow_call:
     inputs:
       working-directory:
-        description: Folder that holds the app's package.json and i18next.config.js
+        description: Folder that holds the app's package.json and i18next.config file
         type: string
         default: .
       node-version:
         description: Node version used to run i18next-cli (the app itself may need an older one)
         type: string
-        default: '22'
+        default: '24'
 
 permissions:
   contents: read
