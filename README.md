@@ -19,15 +19,55 @@ machine output. No licence has been chosen yet.**
 Everything here is made up: a "Library hours" lookup with invented branches.
 It is examples and documentation to copy from, not anyone's real app.
 
-## Start here
+## How this repo is organised, and how to read it
 
-1. Read [docs/convert-an-app.md](docs/convert-an-app.md): the 14-step checklist.
-2. Open the example that matches your app and run it:
+This is a teaching repo. The examples are small working apps whose main job
+is to be read. Every source file starts with a comment saying what the file
+is for and what it demonstrates, and the comments inside explain why each
+line is the way it is and what goes wrong otherwise. The docs then describe
+the process around the code: converting an app, translating it, and keeping
+it translated.
+
+There are three kinds of thing here:
+
+- **Examples** (`examples/`). The same small app three times, once per kind
+  of app. Each stands alone: read the one that matches yours and you have
+  the whole approach. Each has a README with what it teaches, how to run it,
+  and the order to read its files in.
+- **Checks** (`checks/`, `.github/workflows/`). The three commands that keep
+  translations in step with the code, a demo that shows them failing, and
+  the workflow files that run them on every pull request.
+- **Process** (`docs/`, `prompts/`). Step-by-step pages for the people doing
+  the work, and text to paste into an AI tool.
+
+### A reading order
+
+About an hour, without converting anything yet.
+
+1. **Pick your example and run it.** Follow its README, including the
+   "read the files in this order" table.
    - server-rendered, Next 9, React 16: [examples/standalone-next9](examples/standalone-next9)
    - browser-only, Vite, React 18: [examples/standalone-vite](examples/standalone-vite)
    - embedded in a CMS page: [examples/embedded-drupal](examples/embedded-drupal)
-3. Run `sh checks/demo.sh` to see the checks pass and fail ([checks/README.md](checks/README.md)).
-4. Then [docs/first-translation.md](docs/first-translation.md) and [docs/when-english-changes.md](docs/when-english-changes.md).
+2. **Watch the checks fail and pass.** Run `sh checks/demo.sh` with
+   [checks/README.md](checks/README.md) open. This is the part that replaces
+   a translation management system, so it is worth ten minutes.
+3. **Read how the language is chosen**, and why:
+   [docs/choosing-the-language.md](docs/choosing-the-language.md).
+4. **Read the process pages** in the order the work happens:
+   [convert an app](docs/convert-an-app.md) (the 14-step checklist),
+   [first translation](docs/first-translation.md),
+   [when English changes](docs/when-english-changes.md),
+   [checks on GitHub](docs/checks-on-github.md).
+5. **Read what can still go wrong:**
+   [what the checks miss](docs/what-the-checks-miss.md).
+
+Keep [troubleshooting](docs/troubleshooting.md) for when something breaks.
+[examples/path-prefix](examples/path-prefix) is optional and only matters if
+you want the language in the address (`/es/about`).
+
+Paths written in code comments are relative to the example's own folder, the
+one that holds its `package.json`.
 
 ## Map
 
@@ -61,6 +101,7 @@ Playwright 1.59. "Tested locally" means on one machine, once or twice.
 | `prompts/` | | **Not tried with any AI tool** |
 | Translations (Spanish, Russian) | Structure only, by the checks | **Not read by anyone who knows the language** |
 | `docs/convert-an-app.md` | | Nobody has converted an app by following it yet |
+| The comments and READMEs as a tutorial | | Nobody new to i18next has read them yet and said whether they explain enough |
 | Browsers | Chromium | Every other browser |
 
 ## Things to check before relying on this

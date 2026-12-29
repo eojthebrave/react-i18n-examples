@@ -2,6 +2,10 @@
 
 How an app decides which language to show. There are two cases.
 
+Decide this once, for all your apps, before converting the first one. A
+visitor who moves between apps should not have to learn a different switcher
+in each, and developers should not have to solve the problem again each time.
+
 | Kind of app | Rule |
 |---|---|
 | Standalone (has its own address) | `?lang=`, then cookie, then browser language, then English |
@@ -16,6 +20,13 @@ Checked in this order. The first one that names a supported language wins.
 2. **The cookie.** Remembers a choice made with `?lang=` or the switcher.
 3. **The browser's language.** A guess. It is not saved.
 4. **English.**
+
+The order goes from the most deliberate signal to the least. A link that
+names a language was written by someone on purpose, so it comes first. A
+remembered choice comes next. The browser's setting is often just what the
+device came with, so it only applies when the visitor has never chosen. It
+is not saved, because a saved guess would look like a choice on the next
+visit.
 
 A visible switcher sets the cookie. An unsupported value (`?lang=zz`) is
 ignored.

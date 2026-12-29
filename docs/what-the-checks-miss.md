@@ -4,6 +4,10 @@ The three checks look at structure: keys, plural forms, placeholders, tags,
 valid JSON. They cannot read. This page is the list for the person who
 reviews a translation.
 
+A green check means "this file has the right shape". It does not mean "this
+translation is right". Knowing exactly where that line is tells a reviewer
+where to spend their attention: the rows of the first table.
+
 ## Passes the checks, and is wrong
 
 | Mistake | Why it matters | How to find it |

@@ -10,6 +10,11 @@ t('closed', 'Closed')
 Change the text there. Never edit `locales/en/translation.json` by hand: if
 you do, nothing notices that the other languages are now out of date.
 
+Why this works: the tool can compare the English in the code with the
+English in the file. When they differ, it knows the sentence changed, and so
+it knows which translations are now translations of something else. If
+English lived only in the file, an edit would leave nothing to compare with.
+
 ## Steps
 
 1. **Change the English in the code.** For a new string, add a new

@@ -12,6 +12,22 @@ this page yet.**
 A coding agent can do much of this. See the
 [prompt](../prompts/convert-an-app.md). A person still reads every change.
 
+## What "converting" means
+
+Today the app's English text is written straight into its components.
+Converting means giving every piece of that text a key and passing it through
+a translation function, so that another language can be swapped in. After a
+good conversion the app looks exactly as it did, in English. No language has
+been added yet. That is on purpose: it splits the work into a part that can
+be reviewed by any developer (did anything change? it should not have) and a
+part that needs a reader of each language (steps 13 and 14).
+
+If you have not seen the pattern yet, read one example first. Its main page
+shows every kind of string you will meet:
+[Next 9](../examples/standalone-next9/pages/index.js),
+[Vite](../examples/standalone-vite/src/pages/HoursPage.tsx),
+[embedded](../examples/embedded-drupal/src/HoursApp.jsx).
+
 ## 1. Record the starting state
 
 Install, build, run the tests. Write down what already fails. Later, "the
@@ -27,7 +43,10 @@ was used in this repo.
 
 ## 2. Add the packages
 
-Pin exact versions.
+Pin exact versions. The tool writes the string files and decides whether a
+pull request passes, so every developer and the build server must run the
+same version of it. A new version could also word its output or order its
+files differently.
 
 ```sh
 # React 16 apps: current react-i18next needs React 18, so use this older pair
@@ -39,6 +58,10 @@ npm install --save-dev --save-exact i18next-cli@1.99.1
 ```
 
 ## 3. Copy the shared files
+
+Copy them, do not rewrite them. The language rule and the checks should be
+the same in every app, so that a visitor gets the same behaviour everywhere
+and a developer who knows one app knows them all.
 
 | Kind of app | Copy from | Files |
 |---|---|---|
@@ -54,7 +77,9 @@ add the two npm scripts:
 "i18n:check": "sh check.sh"
 ```
 
-Start with `locales: ['en']` only. Languages come in step 13.
+Start with `locales: ['en']` only. Languages come in step 13. With English
+alone, the checks can already prove that the files match the code, and there
+is nothing to translate while the keys are still changing under you.
 
 ## 4. Run `instrument`, and commit its raw output alone
 
@@ -81,6 +106,10 @@ That is step 5.
 In the trials the tool got 67% and 87% of its edits right. Read all of them.
 
 ## 5. Read every edit
+
+The tool cannot tell text for a person from any other string in the code. It
+wraps what looks like text, and it works one string at a time. The three
+kinds of fix below are the ones the trials needed.
 
 **Undo what is not text.** Selectors, technical values, people's names,
 addresses, data.
@@ -120,7 +149,9 @@ whole sentence, because word order differs between languages.
 
 ## 6. Search for what it missed
 
-The tool misses text that is not directly in JSX. Search the code for:
+The tool misses text that is not directly in JSX. Nothing warns you about
+these: a missed string simply stays English in every language, and the
+checks pass. Search the code for:
 
 - strings passed as function arguments: `renderStep('Getting started', ...)`
 - object fields: `{ label: 'Opening hours' }`
@@ -146,7 +177,9 @@ keep the English value for the lookup and translate only what is shown.
 ## 8. Replace hard-coded date and number formats
 
 Do not translate format strings or lists of day and month names. Ask the
-runtime.
+runtime. The order of day, month and year, the decimal mark and the names
+themselves differ by language, and the runtime already knows them. A format
+string in a translation file also asks a translator to edit code.
 
 ```js
 new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(date)  // "sábado"
@@ -158,6 +191,12 @@ On an old Node (12 was seen in a trial) the server's `Intl` may only know
 English. Then format dates another way on the server.
 
 ## 9. Server-rendered apps only (Next 9)
+
+One server process answers many visitors at the same moment. Anything global
+is shared between them, including a global "current language". The first
+point below is the fix; the reason is spelled out in
+[`lib/i18n.js`](../examples/standalone-next9/lib/i18n.js) of the Next 9
+example.
 
 - Use the translator of the current request, never the global one. In a
   function component: `useTranslation()`. In a class component:
@@ -186,6 +225,10 @@ Read `locales/en/translation.json` as a translator would. Is every entry a
 whole sentence? Is anything unclear without seeing the page? Fix out-of-date
 English now, in the code, before it is translated into every language.
 
+This file is all a translator gets. They do not see the page or the code.
+A fragment or a one-word entry with two possible meanings is cheap to fix
+now, and has to be fixed once per language later.
+
 ## 11. Run the checks. Show that English output has not changed
 
 ```sh
@@ -195,10 +238,17 @@ npm run i18n:check
 Then compare English before and after: snapshot tests if they passed in
 step 1, or the visible text of each page.
 
+This is the proof that the conversion did no harm. It is also the last point
+at which a plain "before and after" comparison is possible: once a second
+language is in, there is more than one right answer.
+
 ## 12. List the text that is not in the strings file
 
 A translated page can still be partly English. Write down each source and who
-owns it.
+owns it. The strings file only holds text that developers wrote in this
+app's code. Everything else on the page comes from somewhere this process
+does not reach, and each source needs its own decision. Making the list now
+avoids the surprise of a "translated" app that is half English.
 
 | Typical source | Example |
 |---|---|
@@ -216,8 +266,10 @@ import the new file in the set-up file. Then follow
 
 ## 14. Look at each language in a browser
 
-Check long words that break the layout, the plural forms with 1, 3 and 5, and
-a language with no file (it must fall back to English). The `test/` folder of
+The checks cannot open the app. Check long words that break the layout, the
+plural forms with 1, 3 and 5 (three numbers that take three different forms
+in Russian, for example), and a language with no file (it must fall back to
+English). The `test/` folder of
 each example shows one way to script this.
 
 ## Stack notes

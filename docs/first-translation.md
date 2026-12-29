@@ -5,7 +5,10 @@ Do this after the app is converted and the checks pass in English
 
 ## Steps
 
-1. **Add the language code** in three places. In the Next 9 example these are
+1. **Add the language code** in three places. Three, because three things
+   each need to know: the tool (to create and check the file), the language
+   rule (to accept the code from a visitor), and the bundle (to ship the
+   strings). Miss one and the language is quietly ignored. In the Next 9 example these are
    `locales` in `i18next.config.mjs`, `SUPPORTED_LANGS` and `LANG_NAMES` in
    `lib/config.js`, and the imports in `lib/i18n.js`. The other examples have
    the same three under `src/`.
@@ -16,8 +19,8 @@ Do this after the app is converted and the checks pass in English
    npm run i18n:extract
    ```
 
-   This writes `locales/CODE/translation.json` with every key and empty
-   values. It includes the plural keys that language needs: Russian gets
+   Let the tool make the file; do not copy the English one. This writes
+   `locales/CODE/translation.json` with every key and empty values. It includes the plural keys that language needs: Russian gets
    `_one`, `_few`, `_many` and `_other` where English has two.
 
 3. **Translate.** Give the English file and the new file to an approved AI
@@ -31,17 +34,20 @@ Do this after the app is converted and the checks pass in English
    ```
 
    Fix what they report. A common one: a placeholder was translated
-   (`{{nombre}}` for `{{name}}`).
+   (`{{nombre}}` for `{{name}}`). Run the checks before asking a person to
+   review, so their time goes on the words and not on broken brackets.
 
 5. **Optional second look.** Run the
    [review prompt](../prompts/review-translation.md). It looks for what the
    checks cannot see.
 
 6. **Open a pull request.** Say in it that the text is machine translation
-   and who is asked to review it.
+   and who is asked to review it. The pull request is the record of who
+   checked what: there is no other system keeping track.
 
 7. **A person who reads the language reviews it**, in the browser if
-   possible, not only as JSON. See
+   possible, not only as JSON. A sentence can be correct by itself and wrong
+   for the button or heading it sits on. See
    [what the checks miss](what-the-checks-miss.md) for what to look at.
 
 8. **Look at the app in that language** with counts of 1, 3 and 5.
@@ -54,7 +60,9 @@ Do this after the app is converted and the checks pass in English
 - The same `{{placeholders}}` and the same numbered tags as the English.
 
 There is no separate schema. The English file is the definition, and the
-three checks compare against it.
+three checks compare against it. A fixed schema would have to be rewritten
+every time a string was added; comparing with the English file needs no
+upkeep.
 
 ## While a translation is missing
 

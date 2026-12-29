@@ -2,6 +2,11 @@
 
 How to run the three checks on every pull request of an app.
 
+A developer can run `npm run i18n:check` themselves, and should. Running it
+on GitHub as well means it happens whether or not anyone remembers, and the
+result is visible to the reviewer on the pull request. It is what turns "we
+agreed to keep translations up to date" into something that is enforced.
+
 The workflows have been run on GitHub in this repository only, on
 2026-12-29. Using them from an app's own repository has not been tried, so
 expect to fix things on the first run there.
@@ -14,7 +19,10 @@ expect to fix things on the first run there.
 | `.github/workflows/strings-needing-translation.yml` | When English changed, fails and lists every string to translate, per language, in the log and the run summary. Commits nothing and posts no comment | Optional |
 
 Both are reusable workflows: they do nothing until another workflow calls
-them. `example-caller.yml` is the caller for this repo.
+them. `example-caller.yml` is the caller for this repo. The split keeps
+*when to run* (the caller, a few lines, different in each app) apart from
+*what to run* (the reusable file, the same everywhere). All three files are
+commented line by line.
 
 ## Add them to an app
 
