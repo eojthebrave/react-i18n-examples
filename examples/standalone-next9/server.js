@@ -1,6 +1,13 @@
-// A plain Node server in front of Next 9. Nothing here knows about languages:
-// the language is chosen in pages/_app.js and pages/_document.js, which get
-// Node's own request and response objects from Next.
+// A plain Node server in front of Next 9.
+//
+// The point of this file is what is missing from it. Nothing here knows
+// about languages: no route per language, no cookie parsing, no redirect.
+// The language is chosen in pages/_app.js and pages/_document.js, which get
+// Node's own request and response objects from Next. So adding translation
+// to an existing app should not need a change to its server.
+//
+// (The optional path-prefix approach is different: it does need server
+// code. Compare ../path-prefix/next9/server.js.)
 //
 // Using another server (Express, hapi, ...)? Keep handing Node's raw request
 // and response to Next, as that server's Next adapter already does. On hapi
@@ -14,6 +21,7 @@ const dev = process.env.NODE_ENV !== 'production';
 const port = parseInt(process.env.PORT || '5410', 10);
 
 const app = next({ dev, dir: __dirname });
+// Next's own handler: give it Node's request and response, it does the rest.
 const handle = app.getRequestHandler();
 
 app.prepare().then(

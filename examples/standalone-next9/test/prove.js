@@ -1,4 +1,18 @@
-// Proof for this example. Build first, then run:
+// Proof for this example: a script that checks the claims the README makes.
+//
+// It is not part of the approach and an app does not need to copy it. It is
+// here so that every statement such as "the cookie beats the browser's
+// language" has a line that tests it. Read the check() names below as a
+// list of what the example promises.
+//
+// Two kinds of check:
+//   - serverChecks(): plain HTTP requests with chosen headers, no browser.
+//     They show what the server sends before any script runs, which is what
+//     a screen reader or a search engine gets first.
+//   - the browser checks: a real browser clicking through the app, to show
+//     the language holds across navigation and the switcher.
+//
+// Build first, then run:
 //   npm run build && node test/prove.js
 // Starts server.js on 127.0.0.1 (PORT, default 5411) and stops it at the end.
 // Playwright is not a dependency of the example. Point PLAYWRIGHT_MODULE at an
@@ -82,6 +96,9 @@ async function serverChecks() {
   check('plural: Russian 5 (many)', (await count('mon', 'ru')) === 'В этот день открыто 5 филиалов.');
 
   // Overlapping requests in different languages must not share a language.
+  // This is the test for "one i18next instance per request" (lib/i18n.js).
+  // With a single shared instance some of these 30 pages would come back in
+  // the wrong language.
   const langs = ['en', 'es', 'ru'];
   const many = await Promise.all(
     Array.from({ length: 30 }, (_, i) => get('/', { Cookie: `lang=${langs[i % 3]}` }).then(res => is(res, langs[i % 3])))
