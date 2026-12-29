@@ -1,0 +1,6 @@
+{
+  "bye": "See you soon",
+  "hello": "Hello {{name}}",
+  "items_one": "{{count}} item",
+  "items_other": "{{count}} item"
+}

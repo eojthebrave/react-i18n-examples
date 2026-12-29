@@ -1,0 +1,7 @@
+{
+  "bye": "Hasta pronto",
+  "hello": "Hola {{name}}",
+  "items_one": "{{count}} artículo",
+  "items_many": "{{count}} artículos",
+  "items_other": "{{count}} artículos"
+}

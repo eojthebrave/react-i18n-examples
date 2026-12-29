@@ -1,0 +1,12 @@
+{
+  "name": "translation-checks-minimal-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "i18n:extract": "i18next-cli extract --sync-all",
+    "i18n:check": "sh check.sh"
+  },
+  "devDependencies": {
+    "i18next-cli": "1.99.1"
+  }
+}

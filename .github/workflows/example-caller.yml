@@ -1,0 +1,14 @@
+# Runs the translation checks on pull requests that touch app text.
+# NOT YET RUN ON GITHUB.
+name: Translations
+
+on:
+  pull_request:
+    paths:
+      - 'checks/minimal-app/**'
+
+jobs:
+  translations:
+    uses: ./.github/workflows/translation-checks.yml
+    with:
+      working-directory: checks/minimal-app
