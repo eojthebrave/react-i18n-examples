@@ -1,0 +1,29 @@
+{
+  "name": "example-standalone-vite",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Made-up 'Library hours' app: Vite, React 18, react-router, translated with i18next",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5420 --strictPort",
+    "build": "tsc && vite build",
+    "serve": "node serve.mjs",
+    "i18n:extract": "i18next-cli extract --sync-all",
+    "i18n:check": "sh check.sh"
+  },
+  "dependencies": {
+    "i18next": "27.2.17",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-i18next": "18.0.5",
+    "react-router-dom": "7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.33",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "i18next-cli": "1.99.1",
+    "typescript": "5.9.3",
+    "vite": "5.4.21"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "aboutBody": "Este es un ejemplo inventado. Las sucursales y sus horarios son ficticios.",
+  "aboutTitle": "Acerca de estos horarios",
+  "back": "Volver a los horarios",
+  "closed": "Cerrada",
+  "day": "Día",
+  "intro": "Elija un día para ver qué sucursales están abiertas. Los horarios pueden cambiar en días festivos: <1>acerca de estos horarios</1>.",
+  "language": "Idioma",
+  "openCount_one": "{{count}} sucursal está abierta este día.",
+  "openCount_many": "{{count}} sucursales están abiertas este día.",
+  "openCount_other": "{{count}} sucursales están abiertas este día.",
+  "openHours": "Abierta de {{opens}} a {{closes}}",
+  "title": "Horarios de las bibliotecas"
+}
