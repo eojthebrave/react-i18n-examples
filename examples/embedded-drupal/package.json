@@ -1,0 +1,22 @@
+{
+  "name": "example-embedded-drupal",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Made-up 'Library hours' widget for a CMS page: React 16, takes its language from the page",
+  "scripts": {
+    "build": "vite build",
+    "serve": "node serve.mjs",
+    "i18n:extract": "i18next-cli extract --sync-all",
+    "i18n:check": "sh check.sh"
+  },
+  "dependencies": {
+    "i18next": "23.16.8",
+    "react": "16.8.5",
+    "react-dom": "16.8.5",
+    "react-i18next": "13.5.0"
+  },
+  "devDependencies": {
+    "i18next-cli": "1.99.1",
+    "vite": "5.4.21"
+  }
+}

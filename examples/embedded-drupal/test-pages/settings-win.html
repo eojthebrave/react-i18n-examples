@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- A stand-in for a CMS page, so the app can be tried without Drupal. drupalSettings says Spanish but the lang attribute says English: drupalSettings wins. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stand-in CMS page</title>
+    <script>window.drupalSettings = { path: { currentLanguage: "es", pathPrefix: "es/" } };</script>
+  </head>
+  <body>
+    <h1>Stand-in CMS page</h1>
+    <p>Everything outside the box below belongs to the page, not to the app.</p>
+    <div id="library-hours" style="border: 1px solid; padding: 1em"></div>
+    <script src="../dist/library-hours.js"></script>
+  </body>
+</html>
