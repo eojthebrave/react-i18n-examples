@@ -18,9 +18,7 @@ them. `example-caller.yml` is the caller for this repo.
 
 ## Add them to an app
 
-There are two ways. Start with the first.
-
-**Copy.** Copy `translation-checks.yml` into the app's `.github/workflows/`
+**Recommended: copy.** Copy `translation-checks.yml` into the app's `.github/workflows/`
 folder and add a caller next to it:
 
 ```yaml
@@ -34,10 +32,12 @@ jobs:
     uses: ./.github/workflows/translation-checks.yml
 ```
 
-Each app then has its own copy, and a fix has to be made in every app.
+Each app then has its own copy, and a fix has to be made in every app. For a
+handful of apps and a file this short, that is less trouble than a shared
+set-up. This is the set-up that was run on GitHub in this repository.
 
-**Call one shared copy.** Keep the workflows in one repository and call them
-from each app:
+**Option, not tested: call one shared copy.** Keep the workflows in one
+repository and call them from each app:
 
 ```yaml
 jobs:
