@@ -6,7 +6,7 @@ export default function AboutPage() {
 
   return (
     <main>
-      <h1>{t('aboutTitle', 'About these hours')}</h1>
+      <h1>{t('aboutTitle', 'About the opening hours')}</h1>
       <p>{t('aboutBody', 'This is a made-up example. The branches and their hours are invented.')}</p>
       <p>
         <Link id="back" to="/">
