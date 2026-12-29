@@ -1,5 +1,17 @@
 <!doctype html>
 <!-- A stand-in for a CMS page, so the app can be tried without Drupal. An English page: what Drupal sets for the default language. -->
+<!--
+  Every page in this folder has the same three parts. They are everything the
+  app needs from a CMS page:
+
+  1. The page's language, in two places: the lang attribute on <html>, and
+     the drupalSettings object that Drupal writes into each page. The app
+     reads them in src/pageLanguage.js. The other test pages change or remove
+     these two, one case per page.
+  2. An empty element with the id "library-hours", where the app draws itself.
+  3. A <script> tag that loads the built app. It is the same file on every
+     page, whatever the language.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
