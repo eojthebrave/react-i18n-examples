@@ -1,0 +1,91 @@
+### 1. Good: code, English file and Spanish file agree
+    
+    ✔ Extraction complete!
+    ✅ No files were updated.
+    
+    ✔ Analysis complete.
+    
+    i18next Project Status
+    ------------------------
+    🔑 Keys Found:         5
+    📚 Namespaces Found:   1
+    🌍 Locales:            en, es
+    ✅ Primary Language:   en
+    
+    Translation Progress:
+    - es: [■■■■■■■■■■■■■■■■■■■■] 100% (5/5 keys)
+    ✔ No issues found.
+==> exit code: 0
+
+### 2. Broken placeholder: the Spanish says {{nombre}} where English says {{name}}
+    
+    ✔ Extraction complete!
+    ✅ No files were updated.
+    
+    ✔ Analysis complete.
+    
+    i18next Project Status
+    ------------------------
+    🔑 Keys Found:         5
+    📚 Namespaces Found:   1
+    🌍 Locales:            en, es
+    ✅ Primary Language:   en
+    
+    Translation Progress:
+    - es: [■■■■■■■■■■■■■■■■■■■■] 100% (5/5 keys)
+    
+    locales/es/translation.json
+      3: Error: Placeholder mismatch: "hello: missing {{name}}, unexpected {{nombre}} (compared with "en")"
+    
+    ✖ Linter found 1 potential issues.
+==> exit code: 1
+
+### 3. Changed English: 'See you soon' becomes 'See you later' in the code, not yet extracted
+    
+    ✔ Extraction complete!
+    ❌ Some files were updated. This should not happen in CI mode.
+    
+      locales/en/translation.json [en/translation]
+        ~ bye: "See you soon" → "See you later"
+==> exit code: 1
+
+### 4. After 'extract --sync-all': English file updated, the Spanish for that string emptied
+    es file now has:  "bye": "",
+    
+    ✔ Extraction complete!
+    ✅ No files were updated.
+    
+    ✔ Analysis complete.
+    
+    i18next Project Status
+    ------------------------
+    🔑 Keys Found:         5
+    📚 Namespaces Found:   1
+    🌍 Locales:            en, es
+    ✅ Primary Language:   en
+    
+    Translation Progress:
+    - es: [■■■■■■■■■■■■■■■■□□□□] 80% (4/5 keys)  — 1 untranslated
+    Error: Incomplete translations detected.
+==> exit code: 1
+
+### 5. Retranslated: the emptied Spanish string filled in again
+    
+    ✔ Extraction complete!
+    ✅ No files were updated.
+    
+    ✔ Analysis complete.
+    
+    i18next Project Status
+    ------------------------
+    🔑 Keys Found:         5
+    📚 Namespaces Found:   1
+    🌍 Locales:            en, es
+    ✅ Primary Language:   en
+    
+    Translation Progress:
+    - es: [■■■■■■■■■■■■■■■■■■■■] 100% (5/5 keys)
+    ✔ No issues found.
+==> exit code: 0
+
+### Files restored to their committed state.
