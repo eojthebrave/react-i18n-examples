@@ -1,6 +1,5 @@
-# NOT YET RUN ON GITHUB. Written and syntax-checked offline. The script in the
-# "List strings" step was run by hand under bash on a clean clone; the
-# workflow itself was not.
+# Run on GitHub on 2026-12-29 in this repo's pull requests 1 and 2, from
+# example-caller.yml. Not run from another repository.
 #
 # OPTIONAL reusable workflow. When a pull request changes English text, this
 # job FAILS and its log lists every string that needs translating, per
@@ -41,8 +40,8 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node-version }}
       - name: Install

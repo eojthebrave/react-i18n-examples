@@ -56,7 +56,7 @@ Playwright 1.59. "Tested locally" means on one machine, once or twice.
 | `examples/path-prefix` | Each variant copied over an example once, built and tried by hand | No kept test; `hreflang`; hosting |
 | `checks/` | `demo.sh` run; output kept in `checks/demo-output.txt` | |
 | The three check commands | Run by hand on a clean clone of this repo, in all four app folders | |
-| `.github/workflows/` | YAML parsed (`scripts/validate-workflows.py`); the listing step's script run locally under bash | **Never run on GitHub.** Triggers, matrix, reusable-workflow calls, runners and action versions are all unproven |
+| `.github/workflows/` | Run on GitHub in this repo's pull requests 1 and 2 (2026-12-29): all jobs pass when nothing changed; both workflows fail on changed English, fail again after extracting, and pass after translating | Calling the workflows from another repository; yarn; a monorepo; an app pinned to an old Node; making the check required |
 | Shared cookie on a parent domain | | Not tested at all |
 | `prompts/` | | **Not tried with any AI tool** |
 | Translations (Spanish, Russian) | Structure only, by the checks | **Not read by anyone who knows the language** |
@@ -70,8 +70,9 @@ Playwright 1.59. "Tested locally" means on one machine, once or twice.
   old major versions: `i18next` 23.16.8 and `react-i18next` 13.5.0.
 - **The Next 9 example uses old packages on purpose** and must not be
   deployed. See its README.
-- **Action versions.** The workflows use `actions/checkout@v4` and
-  `actions/setup-node@v4`. Check these against the current releases.
+- **Action versions.** The workflows use `actions/checkout@v7` and
+  `actions/setup-node@v7`, the current major versions on 2026-12-29. Check
+  these against the current releases.
 - **`i18next-cli` has commands that send text to an outside service**
   (`localize`, `locize-*`). Nothing here uses them. Do not use them unless
   your organisation has agreed to that.

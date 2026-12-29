@@ -2,9 +2,9 @@
 
 How to run the three checks on every pull request of an app.
 
-**Nothing on this page has been run on GitHub yet.** The workflow files were
-written and parsed offline, and the commands in them were run by hand. Expect
-to fix things on the first run.
+The workflows have been run on GitHub in this repository only, on
+2026-12-29. Using them from an app's own repository has not been tried, so
+expect to fix things on the first run there.
 
 ## The two workflows
 
@@ -64,8 +64,10 @@ or a commit for `TAG`, not a branch, so an app does not change under you.
   workspaces, needs its own install command there. Not tried.
 - **An old app may not install on a new Node.** Then install `i18next-cli` by
   itself in the workflow and run the checks with that. Not tried.
-- **Action versions.** The files use `actions/checkout@v4` and
-  `actions/setup-node@v4`. Check them against the current releases.
+- **Action versions.** The files use `actions/checkout@v7` and
+  `actions/setup-node@v7`, current on 2026-12-29. Check them against the
+  current releases. Version 4 of both still ran, with a warning that it is
+  out of date.
 - **Make the check required** in the repository's branch rules, or a failing
   check can still be merged.
 
@@ -83,6 +85,13 @@ upgrade it.
 - Tested here: the three commands, by hand, on a clean clone, in all four app
   folders. The listing script, by hand under bash, on a copy of the Vite
   example with two changed strings and one new one.
-- **Not tested: everything else on this page.** Triggers, the matrix in
-  `example-caller.yml`, calling a workflow from another repository, runners,
-  action versions, yarn, required checks.
+- Tested on GitHub, in this repository's pull requests 1 and 2: the
+  `pull_request` trigger, the matrix in `example-caller.yml`, and both
+  workflows called from the same repository. With no text changed, all eight
+  jobs passed. After English was changed in one example, both of its jobs
+  failed and the optional one listed the string for each language. After
+  `npm run i18n:extract` they failed again at `status`. After the two
+  translations were filled in, all eight passed.
+- **Not tested:** calling a workflow from another repository, the "copy"
+  set-up in an app's own repository, yarn, a monorepo with workspaces, an app
+  pinned to an old Node, required checks.

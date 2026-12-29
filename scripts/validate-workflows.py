@@ -26,8 +26,6 @@ for path in sorted((root / ".github" / "workflows").glob("*.yml")):
             problems.append(f"job {name}: {uses} does not exist")
         if not uses and not job.get("steps"):
             problems.append(f"job {name}: no steps")
-    if "NOT YET RUN ON GITHUB" not in path.read_text().splitlines()[0]:
-        problems.append("first line does not say it has not been run on GitHub")
     bad += len(problems)
     print(f"{'FAIL' if problems else 'ok  '} {path.relative_to(root)}  jobs: {', '.join(doc.get('jobs') or {})}"
           + "".join(f"\n       {p}" for p in problems))

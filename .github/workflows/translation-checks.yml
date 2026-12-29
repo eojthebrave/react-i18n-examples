@@ -1,5 +1,5 @@
-# NOT YET RUN ON GITHUB. Written and syntax-checked offline. The three
-# commands below were run by hand on a clean clone; the workflow itself was not.
+# Run on GitHub on 2026-12-29 in this repo's pull requests 1 and 2, from
+# example-caller.yml. Not run from another repository.
 #
 # Reusable workflow: checks an app's translation files.
 # Copy this file into an app's repo, or call it from another workflow (see
@@ -28,8 +28,8 @@ jobs:
       run:
         working-directory: ${{ inputs.working-directory }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node-version }}
       - name: Install

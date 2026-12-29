@@ -1,4 +1,4 @@
-# NOT YET RUN ON GITHUB. Written and syntax-checked offline.
+# Run on GitHub on 2026-12-29 in this repo's pull requests 1 and 2.
 #
 # Example of calling the reusable workflows. In this repo it runs them for the
 # minimal app and for each example. In an app's own repo, drop the matrix and
@@ -9,7 +9,7 @@
 #       uses: ./.github/workflows/translation-checks.yml
 #
 # Check the action versions (actions/checkout, actions/setup-node) against
-# their current releases before use.
+# their current releases before use. They were current on 2026-12-29.
 name: Translations
 
 on:
