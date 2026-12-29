@@ -42,7 +42,7 @@ There are three kinds of thing here:
 
 ### A reading order
 
-About an hour, without converting anything yet.
+Reading and running only; nothing is converted yet.
 
 1. **Pick your example and run it.** Follow its README, including the
    "read the files in this order" table.
@@ -51,7 +51,7 @@ About an hour, without converting anything yet.
    - embedded in a CMS page: [examples/embedded-drupal](examples/embedded-drupal)
 2. **Watch the checks fail and pass.** Run `sh checks/demo.sh` with
    [checks/README.md](checks/README.md) open. This is the part that replaces
-   a translation management system, so it is worth ten minutes.
+   a translation management system.
 3. **Read how the language is chosen**, and why:
    [docs/choosing-the-language.md](docs/choosing-the-language.md).
 4. **Read the process pages** in the order the work happens:
